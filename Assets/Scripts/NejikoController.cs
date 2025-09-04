@@ -35,6 +35,8 @@ public class NejikoController : MonoBehaviour
     float recoverTime = 0.0f;
     //プレイヤーのHP
     public int playerHitPoint = 3;
+    //外部の処理(クラス)を変数として読み込む
+    public PlayerHPScript HPScript;
     
     //キャラクターがスタン中か判断するクラス
     bool IsStun()
@@ -64,7 +66,7 @@ public class NejikoController : MonoBehaviour
         if(IsStun() == true)
         {
             moveDirection.x = 0f;
-            moveDirection.z = 0f;
+            moveDirection.z = 6f;
             recoverTime -= Time.deltaTime;
         }
         //敵に触れてスタン中なら前進しない
@@ -134,6 +136,7 @@ public class NejikoController : MonoBehaviour
             //ねじこのアニメーションを再生
             animator.SetTrigger("damage");
             Destroy(hit.gameObject);
+            HPScript.hitFlag = true;
         }
     }
 }
